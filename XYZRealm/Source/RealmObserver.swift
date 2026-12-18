@@ -68,7 +68,13 @@ class RealmObserver<Element>: ObserverType {
     return AnyObserver(eventHandler: on)
   }
 
+  #if SWIFT_PACKAGE
+  isolated deinit {
+    realm = nil
+  }
+  #else
   deinit {
     realm = nil
   }
+  #endif
 }
